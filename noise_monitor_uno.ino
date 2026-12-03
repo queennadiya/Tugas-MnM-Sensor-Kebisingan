@@ -28,7 +28,7 @@ const float    DB_AT_100      = 75.0;   // real dB (phone app) when the level re
 const uint8_t  WINDOW_SAMPLES = 50;     // 50 ticks x 1 ms = 50 ms window
 const uint32_t MUTE_MS        = 30000UL;
 
-// ---------- Built-in LCD driver (no library) for 2x16 with I2C backpack ----------
+// ---------- Built-in LCD driver ----------
 class MiniLCD {
   uint8_t addr, bl;
   void w4(uint8_t nib, uint8_t rs) {
@@ -43,12 +43,12 @@ class MiniLCD {
 public:
   MiniLCD(uint8_t a, uint8_t, uint8_t) : addr(a), bl(0x08) {}
   void init() {
-    Wire.begin();                                 // UNO: SDA = A4, SCL = A5
+    Wire.begin();                               
     delay(100);
     w4(0x30, 0); delay(6);
     w4(0x30, 0); delay(2);
     w4(0x30, 0); delay(2);
-    w4(0x20, 0); delay(2);                        // switch to 4-bit mode
+    w4(0x20, 0); delay(2);                       
     cmd(0x28); cmd(0x0C); cmd(0x06); cmd(0x01);
   }
   void backlight() { bl = 0x08; Wire.beginTransmission(addr); Wire.write(bl); Wire.endTransmission(); }
@@ -169,7 +169,7 @@ uint32_t lastPot = 0, lastLcd = 0, lastSec = 0, thrChangedAt = 0;
 int potAvg = -1;
 
 void loop() {
-  wdt_reset();                     // "I'm alive"
+  wdt_reset();                    
   uint32_t now = millis();
 
   // 1) sample the microphone on each 1 ms timer tick
